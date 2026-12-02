@@ -62,7 +62,16 @@ namespace TrigramBooking.API
                                 Encoding.UTF8.GetBytes(jwtSettings.Key))
                         };
                     });
-
+                builder.Services.AddCors(options =>
+                {
+                    options.AddPolicy("ReactFrontend", policy =>
+                    {
+                        policy
+                            .WithOrigins("http://localhost:5173")
+                            .AllowAnyHeader()
+                            .AllowAnyMethod();
+                    });
+                });
                 // 5. Authorization
                 builder.Services.AddAuthorization();
 
@@ -146,6 +155,8 @@ namespace TrigramBooking.API
 
                 // 15. HTTPS redirection
                 app.UseHttpsRedirection();
+
+                app.UseCors("ReactFrontend");
 
                 // 16. Authentication and authorization
                 app.UseAuthentication();
