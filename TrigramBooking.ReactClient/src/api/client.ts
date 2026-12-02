@@ -1,0 +1,53 @@
+import type{ ApiResponse } from "./types";
+
+const BASE = "https://localhost:7260/api";
+
+let accessToken: string | null = null;
+
+export function setToken(token: string) {
+    accessToken = token;
+}
+
+export function clearToken() {
+    accessToken = null;
+}
+export async function request<T>(
+  path: string,
+  method: string,
+  body?: unknown
+): Promise<ApiResponse<T>> {
+  try 
+  {
+    const headers = new Headers();
+    headers.append("Content-Type", "application/json");
+    
+    if(accessToken != null)
+    {
+        headers.append("Authorization" ,`Bearer ${accessToken}`);
+    }
+    const res = await fetch(BASE + path, {
+      method,
+      headers: headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+
+
+    if (res.ok) {
+        if(res.status === 204)
+        {
+            return {
+                success : true,
+                statusCode: res.status,
+                isNetworkError: false
+            }
+        }
+      const data: T = await res.json();
+      return { success: true, data, statusCode: res.status, isNetworkError: false };
+    }
+
+    return { success: false, statusCode: res.status, errorMessage: res.statusText, isNetworkError: false };
+  } 
+  catch {
+        return { success: false, errorMessage: "Cannot reach server", isNetworkError: true };
+  }
+}
