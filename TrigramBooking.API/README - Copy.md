@@ -20,3 +20,10 @@ For example, a booking reschedule might fail due to a non-existent booking (404)
 DeleteResourceAsync service result returns a boolean indicating success or failure,
 this can be changed into a generic result type that includes error codes and messages'
 for better clarity on failure reasons.
+==============================
+Items I was handed to do before startin the front end clients
+Unique indexes on Email and UserName in the migration.
+Program.cs duplicates (second AddExceptionHandler or AddProblemDetails, bare UseSerilogRequestLogging()), plus the RemoteIp and POPIA decision.
+Register's Location header, and whether RegisterRequest has validation.
+Whether GET /api/users exists or was folded into register
+==============================

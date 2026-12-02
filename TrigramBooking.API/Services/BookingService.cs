@@ -8,7 +8,6 @@ using TrigramBooking.API.Services.Results;
 using TrigramBooking.Share.DTOs;
 
 
-
 namespace TrigramBooking.API.Services
 {
     public class BookingService: IBookingService
