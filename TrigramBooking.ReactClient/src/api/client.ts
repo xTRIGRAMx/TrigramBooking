@@ -11,6 +11,14 @@ export function setToken(token: string) {
 export function clearToken() {
     accessToken = null;
 }
+
+let onUnauthorized : (() => void) | null = null;
+
+export function setOnUnauthorized(callback: () => void)
+{
+  onUnauthorized = callback;
+}
+
 export async function request<T>(
   path: string,
   method: string,
@@ -31,8 +39,8 @@ export async function request<T>(
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
 
-
-    if (res.ok) {
+    if (res.ok) 
+    {
         if(res.status === 204)
         {
             return {
@@ -45,6 +53,10 @@ export async function request<T>(
       return { success: true, data, statusCode: res.status, isNetworkError: false };
     }
 
+    if (res.status === 401 && onUnauthorized != null && accessToken != null) 
+    {
+      onUnauthorized();   
+    }    
     return { success: false, statusCode: res.status, errorMessage: res.statusText, isNetworkError: false };
   } 
   catch {
