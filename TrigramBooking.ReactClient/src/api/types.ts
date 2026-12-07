@@ -1,32 +1,29 @@
 export interface ApiResponse<T> {
-    success : boolean;
-    data? : T|null;
-    errorMessage? : string;
+    success: boolean;
+    data?: T | null;
+    errorMessage?: string;
     isNetworkError: boolean;
     statusCode?: number;
 }
 
-export interface AuthDto
-{
-       id: number;
-       userName: string;
-       email: string;
-       token: string;
-       tokenExpiration: string;
+export interface AuthDto {
+    id: number;
+    userName: string;
+    email: string;
+    token: string;
+    tokenExpiration: string;
 }
 
-export interface ResourceDto
-{
+export interface ResourceDto {
     id: number;
     name: string;
     capacity: number;
     category: string;
-    description?: string|null;
+    description?: string | null;
     isActive: boolean;
 }
 
-export interface LoginRequest
-{
+export interface LoginRequest {
     email: string;
     password: string;
 }

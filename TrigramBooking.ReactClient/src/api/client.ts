@@ -1,4 +1,4 @@
-import type{ ApiResponse } from "./types";
+import type { ApiResponse } from "./types";
 
 const BASE = "https://localhost:7260/api";
 
@@ -12,54 +12,48 @@ export function clearToken() {
     accessToken = null;
 }
 
-let onUnauthorized : (() => void) | null = null;
+let onUnauthorized: (() => void) | null = null;
 
-export function setOnUnauthorized(callback: () => void)
-{
-  onUnauthorized = callback;
+export function setOnUnauthorized(callback: () => void) {
+    onUnauthorized = callback;
 }
 
 export async function request<T>(
-  path: string,
-  method: string,
-  body?: unknown
+    path: string,
+    method: string,
+    body?: unknown
 ): Promise<ApiResponse<T>> {
-  try 
-  {
-    const headers = new Headers();
-    headers.append("Content-Type", "application/json");
-    
-    if(accessToken != null)
-    {
-        headers.append("Authorization" ,`Bearer ${accessToken}`);
-    }
-    const res = await fetch(BASE + path, {
-      method,
-      headers: headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
-    });
+    try {
+        const headers = new Headers();
+        headers.append("Content-Type", "application/json");
 
-    if (res.ok) 
-    {
-        if(res.status === 204)
-        {
-            return {
-                success : true,
-                statusCode: res.status,
-                isNetworkError: false
-            }
+        if (accessToken != null) {
+            headers.append("Authorization", `Bearer ${accessToken}`);
         }
-      const data: T = await res.json();
-      return { success: true, data, statusCode: res.status, isNetworkError: false };
-    }
+        const res = await fetch(BASE + path, {
+            method,
+            headers: headers,
+            body: body !== undefined ? JSON.stringify(body) : undefined,
+        });
 
-    if (res.status === 401 && onUnauthorized != null && accessToken != null) 
-    {
-      onUnauthorized();   
-    }    
-    return { success: false, statusCode: res.status, errorMessage: res.statusText, isNetworkError: false };
-  } 
-  catch {
+        if (res.ok) {
+            if (res.status === 204) {
+                return {
+                    success: true,
+                    statusCode: res.status,
+                    isNetworkError: false
+                }
+            }
+            const data: T = await res.json();
+            return { success: true, data, statusCode: res.status, isNetworkError: false };
+        }
+
+        if (res.status === 401 && onUnauthorized != null && accessToken != null) {
+            onUnauthorized();
+        }
+        return { success: false, statusCode: res.status, errorMessage: res.statusText, isNetworkError: false };
+    }
+    catch {
         return { success: false, errorMessage: "Cannot reach server", isNetworkError: true };
-  }
+    }
 }
