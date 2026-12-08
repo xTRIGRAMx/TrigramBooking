@@ -51,7 +51,20 @@ export async function request<T>(
         if (res.status === 401 && onUnauthorized != null && accessToken != null) {
             onUnauthorized();
         }
-        return { success: false, statusCode: res.status, errorMessage: res.statusText, isNetworkError: false };
+        let errorMessage = "";
+
+        try {
+            const errorData = await res.json();
+
+            errorMessage = errorData.message;
+        }
+        catch {
+            // Keep the HTTP status text as the fallback.
+        }
+        return {
+            success: false, statusCode: res.status, errorMessage: errorMessage || res.statusText || "Request failed", isNetworkError: false
+        };
+
     }
     catch {
         return { success: false, errorMessage: "Cannot reach server", isNetworkError: true };

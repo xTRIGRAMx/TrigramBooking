@@ -13,7 +13,7 @@ export function Login() {
 
         const result = await login({ email, password });
         if (!result.success) {
-            setMessage("Could not sign in");
+            setMessage(result.errorMessage ?? "Something went wrong.");
         }
     }
 
