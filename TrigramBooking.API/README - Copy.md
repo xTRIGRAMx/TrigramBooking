@@ -27,3 +27,7 @@ Program.cs duplicates (second AddExceptionHandler or AddProblemDetails, bare Use
 Register's Location header, and whether RegisterRequest has validation.
 Whether GET /api/users exists or was folded into register
 ==============================
+
+Front end updates
+================================
+error messages on Resources and Bookings loads

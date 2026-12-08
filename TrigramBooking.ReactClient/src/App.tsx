@@ -1,7 +1,8 @@
 import { useAuth } from './context/AuthContext'
 import './App.css'
 import { Login } from './pages/Login';
-import { Resources } from './pages/Resources';
+//import { Resources } from './pages/Resources';
+import { Bookings } from './pages/Booking';
 
 export default function App() {
     const { user } = useAuth();
@@ -12,7 +13,7 @@ export default function App() {
         <div>
             <p>Welcome, {user.userName}</p>
 
-            <Resources />
+            <Bookings />
         </div>
 
     );
